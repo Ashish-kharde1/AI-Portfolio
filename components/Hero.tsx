@@ -1,36 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Twitter, ChevronRight, Layers, Code, Users, GraduationCap } from "lucide-react";
+import { Github, Linkedin, Mail, Code, Briefcase, GraduationCap, Sparkles, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+// Staggered entrance shared by every bento tile.
+const tile = (i: number) => ({
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5, delay: i * 0.08 },
+});
+
+const stats = [
+    { value: "+1", label: <>Years of<br />Experience</> },
+    { value: "+10", label: <>Projects<br />Completed</> },
+    { value: "+400", label: <>Students<br />Mentored</> },
+];
+
 export const Hero = () => {
     return (
-        <section className="relative min-h-screen flex items-center justify-center py-20 overflow-hidden bg-[#0a0a0a]">
+        <section className="relative pt-32 pb-20 overflow-hidden bg-[#0a0a0a]">
             {/* Background Noise & Gradient */}
             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
 
             <div className="container mx-auto px-6 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {/* Bento grid: 12 cols on desktop, 2 on tablet, 1 on mobile. grid-flow-dense fills gaps on tablet. */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 md:grid-flow-dense gap-6">
 
-                    {/* LEFT COLUMN: Profile Card */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="lg:col-span-4"
-                    >
-                        <div className="bg-white rounded-[2rem] p-6 pb-8 text-black relative shadow-2xl overflow-hidden group">
+                    {/* Profile Card (tall) */}
+                    <motion.div {...tile(0)} className="md:row-span-2 lg:col-span-4">
+                        <div className="h-full bg-white rounded-[2rem] p-6 pb-8 text-black relative shadow-2xl overflow-hidden">
                             {/* Decorative Circles */}
                             <div className="absolute -top-10 -left-10 w-40 h-40 border-[2px] border-dashed border-orange-400 rounded-full opacity-60"></div>
                             <div className="absolute top-20 right-[-20px] w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white">
                                 <span className="animate-flame">🔥</span>
                             </div>
 
-                            {/* Profile Image Area */}
                             <div className="relative w-full aspect-[4/5] bg-gray-100 rounded-[1.5rem] mb-6 overflow-hidden border-4 border-white shadow-inner">
-                                <Image src="/profile.png" alt="Ashish Kharde" fill className="object-cover" />
+                                <Image src="/profile.png" alt="Ashish Kharde" fill priority sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
                             </div>
 
                             <h2 className="text-3xl font-extrabold uppercase leading-tight tracking-tight mb-1">
@@ -47,93 +55,116 @@ export const Hero = () => {
                             </p>
 
                             <div className="flex gap-4">
-                                <Link href="https://linkedin.com/in/ashish-kharde1" className="p-3 bg-gray-100 rounded-xl hover:bg-blue-100 hover:text-blue-600 transition-colors">
+                                <Link href="https://www.linkedin.com/in/ashish-kharde1/" aria-label="LinkedIn" className="p-3 bg-gray-100 rounded-xl hover:bg-blue-100 hover:text-blue-600 transition-colors">
                                     <Linkedin size={20} />
                                 </Link>
-                                <Link href="https://github.com/Ashish-kharde1" className="p-3 bg-gray-100 rounded-xl hover:bg-gray-200 hover:text-black transition-colors">
+                                <Link href="https://github.com/Ashish-kharde1" aria-label="GitHub" className="p-3 bg-gray-100 rounded-xl hover:bg-gray-200 hover:text-black transition-colors">
                                     <Github size={20} />
                                 </Link>
-                                <Link href="#contact" className="p-3 bg-gray-100 rounded-xl hover:bg-orange-100 hover:text-orange-600 transition-colors">
+                                <Link href="#contact" aria-label="Contact" className="p-3 bg-gray-100 rounded-xl hover:bg-orange-100 hover:text-orange-600 transition-colors">
                                     <Mail size={20} />
                                 </Link>
                             </div>
                         </div>
                     </motion.div>
 
-                    {/* RIGHT COLUMN: Content & Stats */}
-                    <div className="lg:col-span-8 flex flex-col gap-8">
-
-                        {/* Header Area */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                            className="pt-4"
-                        >
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
-                                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-                                <span className="text-xs font-semibold text-gray-400 tracking-wider uppercase">Open to Opportunities</span>
-                            </div>
-
-                            <h1 className="text-6xl md:text-8xl font-black text-white leading-[0.9] tracking-tighter mb-4">
-                                AI <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-700">ENGINEER</span>
-                            </h1>
-
-                            <p className="text-xl text-gray-400 max-w-2xl font-light border-l-2 border-white/20 pl-6 my-8">
-                                Building agentic LLM systems, tool routers and evaluation pipelines that make AI products faster, cheaper and more reliable.
-                            </p>
-                        </motion.div>
-
-                        {/* Stats Row */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.4 }}
-                            className="grid grid-cols-3 gap-8 mb-4"
-                        >
-                            <div>
-                                <h3 className="text-5xl font-bold text-white mb-2">+1</h3>
-                                <p className="text-sm text-gray-400 uppercase tracking-wider font-semibold">Years of<br />Experience</p>
-                            </div>
-                            <div>
-                                <h3 className="text-5xl font-bold text-white mb-2">+10</h3>
-                                <p className="text-sm text-gray-400 uppercase tracking-wider font-semibold">Projects<br />Completed</p>
-                            </div>
-                            <div>
-                                <h3 className="text-5xl font-bold text-white mb-2">+400</h3>
-                                <p className="text-sm text-gray-400 uppercase tracking-wider font-semibold">Students<br />Mentored</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Highlight Cards Row */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.5, delay: 0.6 }}
-                                className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-[2rem] p-8 text-white relative overflow-hidden group hover:scale-[1.02] transition-transform shadow-lg"
-                            >
-                                <Layers className="mb-4 opacity-80" size={40} />
-                                <h4 className="text-2xl font-bold mb-2">Agentic Systems</h4>
-                                <p className="text-orange-100 text-sm font-medium">MCP servers, tool routing, RAG & LLM evals in production.</p>
-                                <ChevronRight className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity" />
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.5, delay: 0.7 }}
-                                className="bg-[#ccfd50] rounded-[2rem] p-8 text-black relative overflow-hidden group hover:scale-[1.02] transition-transform shadow-lg"
-                            >
-                                <Code className="mb-4 opacity-80" size={40} />
-                                <h4 className="text-2xl font-bold mb-2">Generative AI</h4>
-                                <p className="text-black/70 text-sm font-bold">Fine-tuning LLMs & optimizing inference.</p>
-                                <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
-                            </motion.div>
+                    {/* Headline */}
+                    <motion.div {...tile(1)} className="lg:col-span-5 bg-[#111] border border-white/10 rounded-[2rem] p-8 flex flex-col justify-center">
+                        <div className="inline-flex self-start items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
+                            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                            <span className="text-xs font-semibold text-gray-400 tracking-wider uppercase">Open to Opportunities</span>
                         </div>
 
-                    </div>
+                        <h1 className="text-6xl xl:text-7xl font-black text-white leading-[0.9] tracking-tighter mb-6">
+                            AI <br />
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-700">ENGINEER</span>
+                        </h1>
+
+                        <p className="text-lg text-gray-400 font-light border-l-2 border-white/20 pl-5">
+                            Building agentic LLM systems, tool routers and evaluation pipelines that make AI products faster, cheaper and more reliable.
+                        </p>
+                    </motion.div>
+
+                    {/* Current Role */}
+                    <motion.a {...tile(2)} href="#experience" className="lg:col-span-3 bg-gradient-to-br from-orange-500 to-orange-600 rounded-[2rem] p-8 text-white relative overflow-hidden group shadow-lg flex flex-col justify-between gap-6">
+                        <div className="flex items-start justify-between">
+                            <Briefcase className="opacity-80" size={36} />
+                            <ArrowUpRight className="opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                        </div>
+                        <div>
+                            <p className="text-xs font-bold uppercase tracking-wider text-orange-100 mb-2">Currently</p>
+                            <h3 className="text-2xl font-bold leading-tight mb-2">AI Engineer Intern @ Tickernaut</h3>
+                            <p className="text-orange-100 text-sm font-medium">MCP servers, tool routing, RAG & LLM evals in production.</p>
+                        </div>
+                    </motion.a>
+
+                    {/* Stats */}
+                    <motion.div {...tile(3)} className="md:col-span-2 lg:col-span-5 bg-[#111] border border-white/10 rounded-[2rem] p-8 grid grid-cols-3 gap-4 items-center">
+                        {stats.map((s) => (
+                            <div key={s.value}>
+                                <h3 className="text-4xl xl:text-5xl font-bold text-white mb-2">{s.value}</h3>
+                                <p className="text-xs xl:text-sm text-gray-400 uppercase tracking-wider font-semibold">{s.label}</p>
+                            </div>
+                        ))}
+                    </motion.div>
+
+                    {/* Generative AI */}
+                    <motion.a {...tile(4)} href="#projects" className="lg:col-span-3 bg-[#ccfd50] rounded-[2rem] p-8 text-black relative overflow-hidden group shadow-lg flex flex-col justify-between gap-6">
+                        <div className="flex items-start justify-between">
+                            <Code className="opacity-80" size={36} />
+                            <ArrowUpRight className="opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                        </div>
+                        <div>
+                            <h3 className="text-2xl font-bold mb-2">Generative AI</h3>
+                            <p className="text-black/70 text-sm font-bold">Fine-tuning LLMs with QLoRA & serving them fast with vLLM.</p>
+                        </div>
+                        <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
+                    </motion.a>
+
+                    {/* About */}
+                    <motion.div {...tile(5)} id="about" className="md:col-span-2 lg:col-span-8 bg-[#1a1a1a] border border-white/5 rounded-[2rem] p-8 md:p-10 shadow-lg">
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="w-10 h-10 bg-[#ccfd50] rounded-full flex items-center justify-center text-black">
+                                <Sparkles size={20} />
+                            </div>
+                            <h2 className="text-2xl font-black text-white uppercase tracking-tighter">About the Builder</h2>
+                        </div>
+
+                        <p className="text-xl md:text-2xl font-medium text-white leading-relaxed mb-6">
+                            I am an <span className="bg-orange-500/20 text-orange-400 px-2 rounded font-bold border border-orange-500/30">AI Engineer</span> at <span className="bg-blue-500/20 text-blue-400 px-2 rounded font-bold border border-blue-500/30">Tickernaut</span>, building agentic AI that ships.
+                        </p>
+
+                        <div className="space-y-4 text-gray-400 text-lg leading-relaxed">
+                            <p>
+                                At Tickernaut I build the MCP server and Claude-based agentic system behind the product, along with tool routing, RAG pipelines and the LLM evaluation harness that catches regressions before release. I also fine-tune open models like Qwen3 with QLoRA and serve them with vLLM.
+                            </p>
+                            <p>
+                                I’ve published research on RAG-based resume matching, was named a LinkedIn Top AI Voice in 2024, and as a former Google Student Ambassador and GDSC core member I’ve led GenAI and cloud workshops for hundreds of students.
+                            </p>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/ashish-kharde1/" className="mt-8 pt-6 border-t border-white/10 flex items-center gap-2 text-white font-bold group hover:text-orange-500 transition-colors">
+                            Read Full Bio <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                        </a>
+                    </motion.div>
+
+                    {/* Education */}
+                    <motion.div {...tile(6)} className="lg:col-span-4 bg-blue-600 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-lg flex flex-col justify-between gap-8">
+                        <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                            <GraduationCap size={24} />
+                        </div>
+                        <div>
+                            <p className="text-xs font-bold uppercase tracking-wider text-blue-100 mb-2">Education</p>
+                            <h3 className="text-2xl font-black uppercase leading-tight mb-2">B.Tech in Information Technology</h3>
+                            <p className="font-bold text-blue-100">AISSMS IOIT, Pune</p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            <span className="px-3 py-1.5 bg-black/15 rounded-lg text-sm font-bold">2023 – 2027</span>
+                            <span className="px-3 py-1.5 bg-black/15 rounded-lg text-sm font-bold">CGPA 8.25 / 10</span>
+                        </div>
+                        <div className="absolute -bottom-12 -right-12 w-40 h-40 border-[20px] border-white/10 rounded-full pointer-events-none"></div>
+                    </motion.div>
+
                 </div>
             </div>
         </section>
