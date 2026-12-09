@@ -8,11 +8,7 @@ export const Contact = () => {
     const subject = "Portfolio Contact";
     const body = "Hello Ashn,\n\nI saw your portfolio and would like to connect.";
 
-    const handleEmailClick = () => {
-        window.location.href = `mailto:${email}?subject=${encodeURIComponent(
-            subject
-        )}&body=${encodeURIComponent(body)}`;
-    };
+    const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return (
         <section id="contact" className="py-20 bg-[#0a0a0a]">
             <div className="container mx-auto px-6">
@@ -41,7 +37,7 @@ export const Contact = () => {
                         <div className="flex flex-col md:flex-row items-center justify-center gap-4">
 
                             <a
-                                onClick={handleEmailClick}
+                                href={mailto}
                                 className="group bg-white text-black px-8 py-4 rounded-full font-bold text-lg flex items-center gap-3 hover:scale-105 transition-transform"
                             >
                                 <Mail size={24} />

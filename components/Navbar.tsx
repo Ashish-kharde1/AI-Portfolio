@@ -31,15 +31,11 @@ export const Navbar = () => {
                         {item.icon}
 
                         {/* Tooltip */}
-                        <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2 py-1 text-xs font-medium text-white bg-black/80 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                        <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2 py-1 text-xs font-medium text-white bg-black/80 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                             {item.name}
                         </span>
                     </Link>
                 ))}
-
-                <div className="w-[1px] h-6 bg-white/10 mx-1"></div>
-
-                
             </nav>
         </div>
     );
