@@ -1,36 +1,51 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Cpu, Cloud, Code2, Database } from "lucide-react";
+import { Cpu, Cloud, Code2, Database, Gauge, Search } from "lucide-react";
 
 const skillCategories = [
     {
-        title: "LLMs & GenAI",
+        title: "LLMs & Agents",
         icon: <Cpu size={24} />,
         color: "bg-orange-500",
-        skills: ["RAG", "LangChain", "LangGraph", "Hugging Face", "Prompt Engineering", "Gemini AI", "OpenAI", "Ollama"]
+        skills: ["Claude", "OpenAI", "Gemini", "MCP", "Tool Calling", "RAG", "LangChain", "LlamaIndex", "LangGraph", "Prompt Engineering"]
     },
     {
-        title: "Machine Learning",
-        icon: <Database size={24} />,
+        title: "LLMOps & Eval",
+        icon: <Gauge size={24} />,
         color: "bg-black",
         textColor: "text-white",
-        skills: ["PyTorch", "TensorFlow", "scikit-learn", "YOLOv8", "OpenCV", "MediaPipe", "LoRA"]
+        skills: ["LLM-as-Judge", "Langfuse", "LangSmith", "Guardrails", "Structured Outputs", "Prompt Caching", "vLLM"]
+    },
+    {
+        title: "ML & Fine-tuning",
+        icon: <Database size={24} />,
+        color: "bg-white",
+        textColor: "text-black",
+        border: "border-gray-200",
+        skills: ["PyTorch", "Hugging Face Transformers", "LoRA / QLoRA", "Unsloth", "scikit-learn", "YOLOv8", "OpenCV"]
+    },
+    {
+        title: "Data & Retrieval",
+        icon: <Search size={24} />,
+        color: "bg-[#ccfd50]",
+        textColor: "text-black",
+        skills: ["FAISS", "ChromaDB", "PostgreSQL", "Redis", "Hybrid Search", "Rerankers", "OCR (Tesseract)"]
     },
     {
         title: "Backend & Cloud",
         icon: <Cloud size={24} />,
-        color: "bg-white",
-        textColor: "text-black",
-        border: "border-gray-200",
-        skills: ["FastAPI", "Flask", "PostgreSQL", "Firebase", "Google Cloud", "Docker", "Git"]
+        color: "bg-blue-600",
+        textColor: "text-white",
+        skills: ["FastAPI", "Flask", "Docker", "GCP Cloud Run", "Cloud Scheduler", "Streamlit", "Gradio"]
     },
     {
-        title: "Frontend",
+        title: "Languages & Tools",
         icon: <Code2 size={24} />,
-        color: "bg-[#ccfd50]",
-        textColor: "text-black",
-        skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Streamlit"]
+        color: "bg-[#1a1a1a]",
+        textColor: "text-white",
+        border: "border-white/10",
+        skills: ["Python", "Java", "C++", "JavaScript", "TypeScript", "Next.js", "React", "Git", "Jupyter"]
     }
 ];
 
@@ -50,7 +65,7 @@ export const Skills = () => {
                     <div className="w-full h-1 bg-white/20 mb-4 rounded-full flex-grow"></div>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {skillCategories.map((category, index) => (
                         <motion.div
                             key={index}

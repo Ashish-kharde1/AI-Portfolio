@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "Ashish Kharde | AI Engineer",
-  description: "Portfolio of Ashish Kharde, a Senior AI Engineer specializing in LLMs, Agents, and Scalable Systems.",
+  description: "Portfolio of Ashish Kharde, AI Engineer at Tickernaut building LLM agents, MCP servers, RAG systems and LLM evaluation pipelines.",
 };
 
 export const viewport: Viewport = {

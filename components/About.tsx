@@ -46,18 +46,21 @@ export const About = () => {
 
                         <div className="prose prose-lg max-w-none">
                             <p className="text-2xl font-medium text-white leading-relaxed mb-6">
-                                I am an <span className="bg-orange-500/20 text-orange-400 px-2 rounded font-bold border border-orange-500/30">AI Engineer</span> & <span className="bg-blue-500/20 text-blue-400 px-2 rounded font-bold border border-blue-500/30">Google Student Ambassador</span> engaged in the deep end of AI.
+                                I am an <span className="bg-orange-500/20 text-orange-400 px-2 rounded font-bold border border-orange-500/30">AI Engineer</span> at <span className="bg-blue-500/20 text-blue-400 px-2 rounded font-bold border border-blue-500/30">Tickernaut</span>, building agentic AI that ships.
                             </p>
 
                             <div className="space-y-6 text-gray-400 text-lg leading-relaxed">
                                 <p>
-                                    I’m Ashish Kharde, an AI-focused software engineer and B.Tech IT student passionate about Generative AI, LLMs, and applied machine learning. I build end-to-end AI systems including RAG pipelines, efficient LLMs, and production-ready backend services using PyTorch, LangChain, and Hugging Face. As a Google Student Ambassador and GDSC core member, I enjoy mentoring developers and building AI solutions with real-world impact.
+                                    I’m Ashish Kharde, an AI engineer and final-year B.Tech IT student at AISSMS IOIT, Pune (graduating 2027). At Tickernaut I build the MCP server and Claude-based agentic system behind the product, along with tool routing, RAG pipelines and the LLM evaluation harness that catches regressions before release. I also fine-tune open models like Qwen3 with QLoRA and serve them with vLLM.
+                                </p>
+                                <p>
+                                    I’ve published research on RAG-based resume matching, was named a LinkedIn Top AI Voice in 2024, and as a former Google Student Ambassador and GDSC core member I’ve led GenAI and cloud workshops for hundreds of students.
                                 </p>
                             </div>
 
-                            <div className="mt-8 pt-8 border-t border-white/10 flex items-center gap-2 text-white font-bold cursor-pointer group hover:text-orange-500 transition-colors">
+                            <a href="https://www.linkedin.com/in/ashish-kharde1/" className="mt-8 pt-8 border-t border-white/10 flex items-center gap-2 text-white font-bold group hover:text-orange-500 transition-colors">
                                 Read Full Bio <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                            </div>
+                            </a>
                         </div>
                     </motion.div>
 

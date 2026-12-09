@@ -1,7 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Users, Calendar, MapPin, ArrowUpRight } from "lucide-react";
+import { Users, Calendar, MapPin, ArrowUpRight, BookOpen } from "lucide-react";
+
+const publications = [
+    { title: "Application of RAG in AI-Driven Resume Analysis and Job Matching", doi: "10.48175/IJARSCT-25189" },
+    { title: "Hand Gesture-Based Servo Motor Control Using Edge Computing", doi: "10.48175/IJARSCT-25576" },
+];
+
+const achievements = [
+    "LinkedIn Top AI Voice 2024",
+    "Google Student Ambassador 2025",
+    "Top 10 · Navdhara National Project Competition",
+    "Smart India Hackathon (Internal Round)",
+    "Google Solution Challenge (India)",
+    "Hacktoberfest 2024",
+    "GirlScript Summer of Code 2024",
+];
 
 export const Community = () => {
     return (
@@ -35,7 +50,7 @@ export const Community = () => {
                             </h2>
 
                             <p className="text-gray-600 font-medium text-lg mb-8">
-                                Leading the next generation of developers through Cloud & AI workshops.
+                                Led Google developer programs and GenAI workshops for 300+ students (Aug 2025 – Jan 2026).
                             </p>
 
                             <div className="flex gap-2">
@@ -89,11 +104,42 @@ export const Community = () => {
                                 Google Developer Student Clubs
                             </h4>
                             <p className="text-gray-400 leading-relaxed mb-6">
-                                Organized and led hands-on sessions on <span className="text-white font-bold">TensorFlow, Google Cloud Platform, and Generative AI</span>. Facilitated study jams that helped students earn Google Cloud certifications.
+                                Core member since Feb 2024. Mentored 90+ students through Google Cloud Study Jams and organized 10+ events on <span className="text-white font-bold">Generative AI, Google Cloud Platform, and TensorFlow</span> with 300+ attendees.
                             </p>
                             <a href="#" className="inline-flex items-center gap-2 text-[#4285F4] font-bold hover:underline">
                                 View Community Work <ArrowUpRight size={18} />
                             </a>
+                        </motion.div>
+
+                        {/* Research & Achievements Card */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.5 }}
+                            className="md:col-span-2 bg-[#1a1a1a] rounded-[2rem] p-8 border border-white/10"
+                        >
+                            <h4 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                                <BookOpen size={20} className="text-[#FBBC05]" />
+                                Research & Achievements
+                            </h4>
+                            <ul className="space-y-3 mb-6">
+                                {publications.map((p) => (
+                                    <li key={p.doi}>
+                                        <a href={`https://doi.org/${p.doi}`} className="text-gray-300 hover:text-white hover:underline leading-relaxed">
+                                            {p.title}
+                                        </a>
+                                        <span className="text-gray-500"> · IJARSCT</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="flex flex-wrap gap-2">
+                                {achievements.map((a) => (
+                                    <span key={a} className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm font-bold text-gray-300">
+                                        {a}
+                                    </span>
+                                ))}
+                            </div>
                         </motion.div>
                     </div>
 

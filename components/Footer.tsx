@@ -6,7 +6,7 @@ export const Footer = () => {
                     &copy; {new Date().getFullYear()} Ashish Kharde.
                 </div>
                 <div className="flex items-center gap-6 text-sm text-gray-500 font-medium">
-                    <p>Designed & Engineered with Next.js 14</p>
+                    <p>Designed & Engineered with Next.js</p>
                 </div>
             </div>
         </footer>

@@ -24,8 +24,8 @@ const projects: ProjectData[] = [
     {
         title: "Qwen3 Micro-Reasoner",
         subtitle: "Lightweight Reasoning-Enhanced LLM",
-        tags: ["PyTorch", "LoRA", "Unsloth", "4-bit Inference"],
-        description: "Built a compact reasoning-capable LLM by LoRA fine-tuning Qwen3-4B (~0.8% trainable params) to explicitly generate chain-of-thought (<think>) reasoning while remaining efficient on consumer GPUs.",
+        tags: ["PyTorch", "QLoRA", "Unsloth", "vLLM"],
+        description: "Fine-tuned Qwen3-4B with QLoRA (rank 16, 4-bit) via Unsloth on 24k+ instruction and reasoning samples, training <1% of parameters. Improved GSM8K accuracy by ~8 points over the base model and served it with vLLM for ~3x higher throughput. Published on Hugging Face with a Streamlit chat UI featuring token streaming and toggleable chain-of-thought.",
         links: {
             github: "https://github.com/Ashish-kharde1/Micro-Reasoner-Qwen",
             demo: "https://huggingface.co/Ashish-kharde1/Qwen3-Micro-Reasoner"
@@ -34,14 +34,14 @@ const projects: ProjectData[] = [
         textColor: "text-black",
         notes: {
             architecture: "User → Streamlit Chat UI → Chat Template (Thinking Enabled) → Tokenizer → Qwen3-4B + LoRA Adapters (4-bit) → Explicit <think> Reasoning → Final Answer",
-            modelChoice: "Selected Qwen3-4B for strong instruction-following and reasoning capability relative to model size. Applied parameter-efficient LoRA fine-tuning using Unsloth to enable training and inference on a single consumer GPU (6–12 GB VRAM)."
+            modelChoice: "Selected Qwen3-4B for strong instruction-following and reasoning capability relative to model size. Applied 4-bit QLoRA fine-tuning using Unsloth to enable training on a single consumer GPU (6–12 GB VRAM), then served with vLLM for ~3x higher throughput."
         }
     },
     {
         title: "JobMatchr",
         subtitle: "AI-Powered Resume–JD Matching System",
-        tags: ["RAG", "LangChain", "Flask", "Gemini", "FAISS"],
-        description: "Built an AI-driven resume evaluation platform that compares resumes against job descriptions using RAG. The system extracts text from PDFs with OCR fallback, retrieves relevant resume context via FAISS, and uses Gemini to generate ATS-style evaluations, missing keyword analysis, and dynamic match percentages.",
+        tags: ["RAG", "LangChain", "ChromaDB", "Gemini", "Flask"],
+        description: "Built a RAG pipeline with hybrid BM25 + vector search and reranking to match resumes against job descriptions. Gemini with structured outputs generates match scores and missing-keyword analysis, reaching 92% accuracy on internal eval samples. Deployed as a Flask app with real-time PDF parsing; the work is published in IJARSCT.",
         links: {
             github: "https://github.com/Ashish-kharde1/JobMatchr",
             demo: "https://jobmatchr-theta.vercel.app/"
@@ -49,8 +49,8 @@ const projects: ProjectData[] = [
         color: "bg-orange-500",
         textColor: "text-white",
         notes: {
-            architecture: "Web UI → Flask API → Resume Parsing (pdfplumber → OCR fallback) → Text Chunking → FAISS Vector Store → LangChain Retrieval → Gemini LLM → ATS-Style Evaluation Output",
-            modelChoice: "Used Gemini (via langchain-google-genai) for reliable instruction-following and structured analytical responses suitable for resume screening and ATS-like evaluations."
+            architecture: "Web UI → Flask API → Resume Parsing (pdfplumber → OCR fallback) → Text Chunking → Hybrid Search (BM25 + ChromaDB Vectors) → Reranking → Gemini Structured Output → Match Score & Missing Keywords",
+            modelChoice: "Used Gemini (via langchain-google-genai) with structured outputs for reliable, machine-readable match scores and keyword analysis suitable for ATS-like evaluations."
         }
     },
     {
@@ -75,7 +75,7 @@ const projects: ProjectData[] = [
         tags: ["LSTM", "TensorFlow", "Keras", "Streamlit"],
         description: "Built an end-to-end sentiment analysis application using a stacked LSTM model trained on the IMDB 50K movie reviews dataset, achieving ~86% test accuracy with real-time inference and confidence scoring via a Streamlit UI.",
         links: {
-            github: "https://github.com/Ashish-kharde1/Sentiment-Analyzer-IMDB",
+            github: "https://github.com/Ashish-kharde1/Sentiment-Analyzer-LSTM",
             demo: "https://sentiment-analyzer-imdb.streamlit.app/"
         },
         color: "bg-blue-600",

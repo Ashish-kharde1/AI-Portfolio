@@ -43,7 +43,7 @@ export const Hero = () => {
                             </svg>
 
                             <p className="text-gray-600 font-medium text-sm leading-relaxed mb-6">
-                                An AI Engineer passionate about architecting scalable <span className="text-black font-bold">LLM Agents</span> and <span className="text-black font-bold">RAG Systems</span> for enterprise solutions.
+                                AI Engineer at Tickernaut, building <span className="text-black font-bold">LLM Agents</span>, <span className="text-black font-bold">MCP Servers</span> and <span className="text-black font-bold">RAG Systems</span> that run in production.
                             </p>
 
                             <div className="flex gap-4">
@@ -81,7 +81,7 @@ export const Hero = () => {
                             </h1>
 
                             <p className="text-xl text-gray-400 max-w-2xl font-light border-l-2 border-white/20 pl-6 my-8">
-                                Transforming complex generative AI concepts into intelligent, user-centric production systems.
+                                Building agentic LLM systems, tool routers and evaluation pipelines that make AI products faster, cheaper and more reliable.
                             </p>
                         </motion.div>
 
@@ -115,8 +115,8 @@ export const Hero = () => {
                                 className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-[2rem] p-8 text-white relative overflow-hidden group hover:scale-[1.02] transition-transform shadow-lg"
                             >
                                 <Layers className="mb-4 opacity-80" size={40} />
-                                <h4 className="text-2xl font-bold mb-2">Systems Architect</h4>
-                                <p className="text-orange-100 text-sm font-medium">Building robust RAG pipelines & Agentic workflows.</p>
+                                <h4 className="text-2xl font-bold mb-2">Agentic Systems</h4>
+                                <p className="text-orange-100 text-sm font-medium">MCP servers, tool routing, RAG & LLM evals in production.</p>
                                 <ChevronRight className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity" />
                             </motion.div>
 
