@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useMotionValue, AnimatePresence } from "framer-motion";
+import { motion, useMotionValue, AnimatePresence, animate } from "framer-motion";
 import { ExternalLink, Github, X, FileCode, Cpu } from "lucide-react";
 
 interface EngineeringNotes {
@@ -199,6 +199,25 @@ export const Projects = () => {
         return () => window.removeEventListener("resize", updateConstraints);
     }, []);
 
+    // Mouse wheel / trackpad scrolls the carousel sideways. At either end the event is
+    // left alone so the page keeps scrolling instead of trapping the visitor.
+    const wheelTarget = useRef<number | null>(null);
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el) return;
+        const onWheel = (e: WheelEvent) => {
+            const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+            const from = wheelTarget.current ?? x.get();
+            const to = Math.min(constraints.right, Math.max(constraints.left, from - delta));
+            if (to === from) return;
+            e.preventDefault();
+            wheelTarget.current = to;
+            animate(x, to, { duration: 0.35, ease: "easeOut", onComplete: () => { wheelTarget.current = null; } });
+        };
+        el.addEventListener("wheel", onWheel, { passive: false });
+        return () => el.removeEventListener("wheel", onWheel);
+    }, [constraints, x]);
+
     return (
         <section id="projects" className="py-32 bg-[#0a0a0a] overflow-hidden relative">
             <div className="container mx-auto px-6 mb-16">
@@ -213,7 +232,7 @@ export const Projects = () => {
                         Featured<br />Projects
                     </h2>
                     <p className="text-gray-500 font-medium uppercase tracking-widest text-sm">
-                        Drag to explore
+                        Drag or scroll to explore
                     </p>
                 </motion.div>
             </div>
@@ -305,7 +324,7 @@ export const Projects = () => {
             {/* Custom Navigation Hints */}
             <div className="container mx-auto px-6 mt-12 flex justify-center items-center opacity-30">
                 <div className="flex items-center gap-4">
-                    <span className="text-white text-xs font-bold uppercase tracking-widest">Dragging Enabled</span>
+                    <span className="text-white text-xs font-bold uppercase tracking-widest">Drag or scroll</span>
                     <div className="w-12 h-[2px] bg-white"></div>
                 </div>
             </div>
