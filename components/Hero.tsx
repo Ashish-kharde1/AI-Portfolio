@@ -18,6 +18,16 @@ const stats = [
     { value: "+400", label: <>Students<br />Mentored</> },
 ];
 
+// Tickernaut results, from the resume.
+const impact = [
+    { value: "~34%", label: "fewer tokens via tool routing" },
+    { value: "~24%", label: "lower inference cost" },
+    { value: "~60%", label: "faster repeat RAG reports" },
+    { value: "200+", label: "query LLM eval harness" },
+];
+
+const featuredProjects = ["Qwen3 Micro-Reasoner", "JobMatchr", "Book Recommender"];
+
 export const Hero = () => {
     return (
         <section className="relative pt-32 pb-20 overflow-hidden bg-[#0a0a0a]">
@@ -37,8 +47,8 @@ export const Hero = () => {
                                 <span className="animate-flame">🔥</span>
                             </div>
 
-                            <div className="relative w-full aspect-[4/5] bg-gray-100 rounded-[1.5rem] mb-6 overflow-hidden border-4 border-white shadow-inner">
-                                <Image src="/profile.png" alt="Ashish Kharde" fill priority sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                            <div className="relative w-full aspect-[4/5] lg:aspect-[8/7] bg-gray-100 rounded-[1.5rem] mb-6 overflow-hidden border-4 border-white shadow-inner">
+                                <Image src="/profile.png" alt="Ashish Kharde" fill priority sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_80%]" />
                             </div>
 
                             <h2 className="text-3xl font-extrabold uppercase leading-tight tracking-tight mb-1">
@@ -86,16 +96,24 @@ export const Hero = () => {
                     </motion.div>
 
                     {/* Current Role */}
-                    <motion.a {...tile(2)} href="#experience" className="lg:col-span-3 bg-gradient-to-br from-orange-500 to-orange-600 rounded-[2rem] p-8 text-white relative overflow-hidden group shadow-lg flex flex-col justify-between gap-6">
-                        <div className="flex items-start justify-between">
-                            <Briefcase className="opacity-80" size={36} />
-                            <ArrowUpRight className="opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                        </div>
+                    <motion.a {...tile(2)} href="#experience" className="lg:col-span-3 lg:row-span-2 bg-gradient-to-br from-orange-500 to-orange-600 rounded-[2rem] p-8 text-white relative overflow-hidden group shadow-lg flex flex-col justify-between gap-6">
                         <div>
+                            <div className="flex items-start justify-between mb-6">
+                                <Briefcase className="opacity-80" size={36} />
+                                <ArrowUpRight className="opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                            </div>
                             <p className="text-xs font-bold uppercase tracking-wider text-orange-100 mb-2">Currently</p>
                             <h3 className="text-2xl font-bold leading-tight mb-2">AI Engineer Intern @ Tickernaut</h3>
                             <p className="text-orange-100 text-sm font-medium">MCP servers, tool routing, RAG & LLM evals in production.</p>
                         </div>
+                        <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3">
+                            {impact.map((m) => (
+                                <li key={m.label} className="bg-black/15 rounded-xl px-4 py-3">
+                                    <p className="text-2xl font-black leading-none">{m.value}</p>
+                                    <p className="text-xs font-bold text-orange-100 mt-1">{m.label}</p>
+                                </li>
+                            ))}
+                        </ul>
                     </motion.a>
 
                     {/* Stats */}
@@ -108,21 +126,8 @@ export const Hero = () => {
                         ))}
                     </motion.div>
 
-                    {/* Generative AI */}
-                    <motion.a {...tile(4)} href="#projects" className="lg:col-span-3 bg-[#ccfd50] rounded-[2rem] p-8 text-black relative overflow-hidden group shadow-lg flex flex-col justify-between gap-6">
-                        <div className="flex items-start justify-between">
-                            <Code className="opacity-80" size={36} />
-                            <ArrowUpRight className="opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                        </div>
-                        <div>
-                            <h3 className="text-2xl font-bold mb-2">Generative AI</h3>
-                            <p className="text-black/70 text-sm font-bold">Fine-tuning LLMs with QLoRA & serving them fast with vLLM.</p>
-                        </div>
-                        <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
-                    </motion.a>
-
                     {/* About */}
-                    <motion.div {...tile(5)} id="about" className="md:col-span-2 lg:col-span-8 bg-[#1a1a1a] border border-white/5 rounded-[2rem] p-8 md:p-10 shadow-lg">
+                    <motion.div {...tile(5)} id="about" className="md:col-span-2 lg:col-span-8 lg:row-span-2 bg-[#1a1a1a] border border-white/5 rounded-[2rem] p-8 md:p-10 shadow-lg flex flex-col">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 bg-[#ccfd50] rounded-full flex items-center justify-center text-black">
                                 <Sparkles size={20} />
@@ -134,7 +139,7 @@ export const Hero = () => {
                             I am an <span className="bg-orange-500/20 text-orange-400 px-2 rounded font-bold border border-orange-500/30">AI Engineer</span> at <span className="bg-blue-500/20 text-blue-400 px-2 rounded font-bold border border-blue-500/30">Tickernaut</span>, building agentic AI that ships.
                         </p>
 
-                        <div className="space-y-4 text-gray-400 text-lg leading-relaxed">
+                        <div className="space-y-4 text-gray-400 text-lg leading-relaxed mb-8">
                             <p>
                                 At Tickernaut I build the MCP server and Claude-based agentic system behind the product, along with tool routing, RAG pipelines and the LLM evaluation harness that catches regressions before release. I also fine-tune open models like Qwen3 with QLoRA and serve them with vLLM.
                             </p>
@@ -143,13 +148,13 @@ export const Hero = () => {
                             </p>
                         </div>
 
-                        <a href="https://www.linkedin.com/in/ashish-kharde1/" className="mt-8 pt-6 border-t border-white/10 flex items-center gap-2 text-white font-bold group hover:text-orange-500 transition-colors">
+                        <a href="https://www.linkedin.com/in/ashish-kharde1/" className="mt-auto pt-6 border-t border-white/10 flex items-center gap-2 text-white font-bold group hover:text-orange-500 transition-colors">
                             Read Full Bio <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                         </a>
                     </motion.div>
 
                     {/* Education */}
-                    <motion.div {...tile(6)} className="lg:col-span-4 bg-blue-600 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-lg flex flex-col justify-between gap-8">
+                    <motion.div {...tile(6)} className="lg:col-span-4 bg-blue-600 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-lg flex flex-col justify-between gap-5">
                         <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
                             <GraduationCap size={24} />
                         </div>
@@ -164,6 +169,25 @@ export const Hero = () => {
                         </div>
                         <div className="absolute -bottom-12 -right-12 w-40 h-40 border-[20px] border-white/10 rounded-full pointer-events-none"></div>
                     </motion.div>
+
+                    {/* Generative AI → projects */}
+                    <motion.a {...tile(7)} href="#projects" className="lg:col-span-4 bg-[#ccfd50] rounded-[2rem] p-8 text-black relative overflow-hidden group shadow-lg flex flex-col justify-between gap-5">
+                        <div className="flex items-start justify-between">
+                            <div>
+                                <h3 className="text-2xl font-bold mb-1">Generative AI</h3>
+                                <p className="text-black/70 text-sm font-bold">Fine-tuning LLMs with QLoRA & serving them fast with vLLM.</p>
+                            </div>
+                            <ArrowUpRight className="shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                        </div>
+                        <div className="flex flex-wrap gap-2 relative z-10">
+                            {featuredProjects.map((p) => (
+                                <span key={p} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/10 rounded-lg text-sm font-bold">
+                                    <Code size={14} /> {p}
+                                </span>
+                            ))}
+                        </div>
+                        <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
+                    </motion.a>
 
                 </div>
             </div>
