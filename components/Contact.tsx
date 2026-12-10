@@ -8,7 +8,8 @@ export const Contact = () => {
     const subject = "Portfolio Contact";
     const body = "Hello Ashn,\n\nI saw your portfolio and would like to connect.";
 
-    const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Gmail web compose instead of mailto: mailto silently does nothing when no desktop mail app is set up.
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return (
         <section id="contact" className="py-20 bg-[#0a0a0a]">
             <div className="container mx-auto px-6">
@@ -37,21 +38,39 @@ export const Contact = () => {
                         <div className="flex flex-col md:flex-row items-center justify-center gap-4">
 
                             <a
-                                href={mailto}
+                                href={gmail}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="group bg-white text-black px-8 py-4 rounded-full font-bold text-lg flex items-center gap-3 hover:scale-105 transition-transform"
                             >
                                 <Mail size={24} />
                                 Send Email
                             </a>
                             <a
-                                href="https://linkedin.com/in/ashish-kharde1"
+                                href="https://www.linkedin.com/in/ashish-kharde1/"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="group bg-black/20 text-white px-8 py-4 rounded-full font-bold text-lg flex items-center gap-3 hover:bg-black/30 transition-all border border-white/10"
                             >
                                 <Linkedin size={24} />
                                 LinkedIn
                                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                             </a>
+                            <a
+                                href="https://github.com/Ashish-kharde1"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group bg-black/20 text-white px-8 py-4 rounded-full font-bold text-lg flex items-center gap-3 hover:bg-black/30 transition-all border border-white/10"
+                            >
+                                <Github size={24} />
+                                GitHub
+                                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                            </a>
                         </div>
+
+                        <p className="mt-8 text-orange-100 font-medium">
+                            or write to <span className="text-white font-bold select-all">{email}</span>
+                        </p>
                     </div>
                 </motion.div>
             </div>
