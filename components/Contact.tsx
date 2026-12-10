@@ -6,7 +6,7 @@ import { Github, Linkedin, Mail, ArrowRight } from "lucide-react";
 export const Contact = () => {
     const email = "ashnkharde@gmail.com";
     const subject = "Portfolio Contact";
-    const body = "Hello Ashn,\n\nI saw your portfolio and would like to connect.";
+    const body = "Hello Ashish,\n\nI saw your portfolio and would like to connect.";
 
     // Gmail web compose instead of mailto: mailto silently does nothing when no desktop mail app is set up.
     const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
