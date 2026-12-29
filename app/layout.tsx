@@ -4,9 +4,37 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
+const title = "Ashish Kharde | AI Engineer";
+const description = "Portfolio of Ashish Kharde, AI Engineer at Tickernaut building LLM agents, MCP servers, RAG systems and LLM evaluation pipelines.";
+const ogImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Ashish Kharde, AI Engineer: LLM Agents, MCP Servers, RAG, AI Systems",
+};
+
 export const metadata: Metadata = {
-  title: "Ashish Kharde | AI Engineer",
-  description: "Portfolio of Ashish Kharde, AI Engineer at Tickernaut building LLM agents, MCP servers, RAG systems and LLM evaluation pipelines.",
+  metadataBase: new URL("https://ashish-kharde.vercel.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Ashish Kharde Portfolio",
+    locale: "en_US",
+    title,
+    description,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [ogImage],
+  },
 };
 
 export const viewport: Viewport = {
